@@ -1,12 +1,19 @@
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 import torch
 import torch.nn as nn
 from torchvision import transforms
 from PIL import Image, ImageOps
 import io
 
-
+app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+)
 app = FastAPI(title="MNIST CNN API")
 
 
