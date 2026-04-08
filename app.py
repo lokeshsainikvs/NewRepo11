@@ -7,6 +7,8 @@ from torchvision import transforms
 from PIL import Image, ImageOps
 import io
 
+
+app = FastAPI(title="MNIST CNN API")
 app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -14,8 +16,6 @@ app.add_middleware(
         allow_methods=["*"],
         allow_headers=["*"],
 )
-app = FastAPI(title="MNIST CNN API")
-
 
 # Device configuration
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
